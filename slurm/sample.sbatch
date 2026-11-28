@@ -6,13 +6,13 @@
 #SBATCH --output=slurm/logs/%x-%j.out
  
 
-#source .venv/bin/activate
+source .venv/bin/activate
 
 mkdir -p "$SCRATCH/huggingface"
 export HF_HOME=$SCRATCH/huggingface
 
 # Print cache location for debugging
-echo "Hugging Face cache: $HF_HUB_CACHE"
+echo "Hugging Face cache: $HF_HOME"
 
 echo "Current directory: $PWD"
 

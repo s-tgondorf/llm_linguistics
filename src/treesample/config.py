@@ -38,7 +38,7 @@ def _load_group(conf_dir: Path, group: str, name: str) -> DictConfig:
 def load_config(root: str | Path, overrides: list[str] | None = None) -> DictConfig:
     root = Path(root)
     conf_dir = root / "configs"
-    base = OmegaConf.load(conf_dir / "config.yaml")
+    base = OmegaConf.load(conf_dir / "config_cluster.yaml")
 
     defaults = OmegaConf.to_container(base.pop("defaults", []))
     groups: dict[str, str] = {}
@@ -78,3 +78,18 @@ def load_config(root: str | Path, overrides: list[str] | None = None) -> DictCon
         cfg.sampling.prompt_file = str(root / cfg.sampling.prompt_file)
 
     return cfg
+
+
+def iter_configs(cfg):
+    revisions = cfg.sweep.revisions
+
+    for revision in revisions:
+        run_cfg = OmegaConf.create(
+            OmegaConf.to_container(cfg)
+        )
+
+        run_cfg.model.revision = revision
+
+        run_cfg.run_name = str(run_cfg.model.name) + "__" + str(revision)
+
+        yield run_cfg
