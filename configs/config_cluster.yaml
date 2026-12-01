@@ -1,5 +1,5 @@
 defaults:
-  - model: olmo3_7b_think_sft.yaml
+  - model: olmo3_7b_think_sft
   - sampling: default
   - parser: benepar_en3
   - _self_
@@ -7,14 +7,22 @@ defaults:
 compute: euler
 
 backend: auto          # auto | hf | vllm   (auto = vllm if CUDA + vllm installed, else hf)
-device: auto           # auto | cpu | cuda
+device: cuda           # auto | cpu | cuda
 seed: 0
 
 revisions:
   - main
-  - step22000
+  - step4000
+  - step8000
+  - step12000
+  - step16000
+  - step20000
+  - step24000
+  - step28000
+  - step32000
+  - step36000
   - step40000
-  
+
 run_name: ${model.name}__${model.revision}
 paths:
   samples: data/samples/${run_name}.jsonl

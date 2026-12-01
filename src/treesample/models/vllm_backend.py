@@ -1,5 +1,4 @@
 """vLLM backend: fast batched sampling on GPUs (LLM(model=hf_id, revision=revision, ...))."""
-"""vLLM backend: fast batched sampling on GPUs (LLM(model=hf_id, revision=revision, ...))."""
 from __future__ import annotations
 
 from .base import TextGenerator
@@ -30,6 +29,7 @@ class VLLMGenerator(TextGenerator):
             dtype=dtype,
             seed=seed,
             trust_remote_code=trust_remote_code,
+	        max_model_len=10000,
             **llm_kwargs,
         )
         tok = self.llm.get_tokenizer()

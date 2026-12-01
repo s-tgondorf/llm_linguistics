@@ -1,5 +1,5 @@
-num_samples: 1           # samples PER PROMPT
-max_new_tokens: 40       # hard cap on generated tokens per sample
+num_samples: 10           # samples PER PROMPT
+max_new_tokens: 1000       # hard cap on generated tokens per sample
 temperature: 1.0
 top_p: 1.0
 top_k: -1

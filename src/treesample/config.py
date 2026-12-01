@@ -81,7 +81,7 @@ def load_config(root: str | Path, overrides: list[str] | None = None) -> DictCon
 
 
 def iter_configs(cfg):
-    revisions = cfg.sweep.revisions
+    revisions = cfg.revisions
 
     for revision in revisions:
         run_cfg = OmegaConf.create(
@@ -91,5 +91,13 @@ def iter_configs(cfg):
         run_cfg.model.revision = revision
 
         run_cfg.run_name = str(run_cfg.model.name) + "__" + str(revision)
+        if run_cfg.compute == "euler":
+            run_cfg.paths.samples = "/cluster/scratch/tgondorf/data/samples/" + run_cfg.run_name + ".jsonl"
+            run_cfg.paths.parses = "/cluster/scratch/tgondorf/data/parses/" + run_cfg.run_name + ".jsonl"
+            run_cfg.paths.results = "/cluster/scratch/tgondorf/results/" + run_cfg.run_name
+        else:
+            run_cfg.paths.samples = "data/samples/" + run_cfg.run_name +".jsonl"
+            run_cfg.paths.parses = "data/parses/" + run_cfg.run_name +".jsonl"
+            run_cfg.paths.results = "results/" + run_cfg.run_name
 
         yield run_cfg
