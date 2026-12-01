@@ -11,7 +11,7 @@ if __name__ == "__main__":
 
     tokenizer = AutoTokenizer.from_pretrained(model_name)
 
-    with open(Path(__file__).parent.parent / "data" / "prompts" / "raw_prompts.txt", "r", encoding="utf-8") as f:
+    with open(Path(__file__).parent.parent.parent / "data" / "prompts" / "raw_prompts.txt", "r", encoding="utf-8") as f:
         prompts = [line.rstrip("\r") for line in f.read().split("\n")[: -1 if f.read().endswith("\n") else None]]
 
     clean_prompts = prompts[:50]  # check for unconditional prompts
@@ -27,7 +27,7 @@ if __name__ == "__main__":
             add_generation_prompt=True
         )
 
-        clean_prompts.append(formatted_prompt)
+        clean_prompts.append("\n".join(formatted_prompt.split("\n")[2:]))
     
-    write_jsonl(Path(__file__).parent.parent / "data" / "prompts" / "formatted_prompts.jsonl", [{"prompt": p} for p in clean_prompts])
+    write_jsonl(Path(__file__).parent.parent.parent / "data" / "prompts" / "formatted_prompts.jsonl", [{"prompt": p} for p in clean_prompts])
 
