@@ -3,7 +3,7 @@
 #SBATCH --cpus-per-task=8
 #SBATCH --gpus=1
 #SBATCH --mem-per-cpu=8G
-#SBATCH --time=01:00:00
+#SBATCH --time=03:00:00
 #SBATCH --output=slurm/logs/%x-%j.out 
 #SBATCH --gres=gpumem:23G
 

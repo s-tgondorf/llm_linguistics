@@ -1,28 +1,3 @@
-{"prompt": "The city was unusually quiet that morning, although"}
-{"prompt": "Many people assume that memory works like a camera, but"}
-{"prompt": "After several weeks of rain, the river began to"}
-{"prompt": "A useful way to compare these two paintings is to"}
-{"prompt": "At the edge of the forest stood a small house where"}
-{"prompt": "Public libraries have changed over time because"}
-{"prompt": "Even when the instructions seem clear, people sometimes"}
-{"prompt": "The first signs of spring appeared earlier than expected, and"}
-{"prompt": "Some researchers argue that sleep is essential for learning since"}
-{"prompt": "On the table lay three letters, each written in"}
-{"prompt": "Unlike earlier generations, many young adults now"}
-{"prompt": "If a community loses its local newspaper, it may"}
-{"prompt": "The museum's newest exhibition explores how food"}
-{"prompt": "Although the experiment produced promising results, the team"}
-{"prompt": "Every language has ways of expressing uncertainty, yet"}
-{"prompt": "By the time the train reached the coast,"}
-{"prompt": "A good public park should offer more than"}
-{"prompt": "One small change in the design made the device"}
-{"prompt": "People often disagree about what makes a city"}
-{"prompt": "Neither the manager nor the employees expected that"}
-{"prompt": "Because the old bridge was unsafe, the council decided"}
-{"prompt": "An unexpected advantage of working in a group is"}
-{"prompt": "Whereas some birds migrate thousands of kilometres, others"}
-{"prompt": "The recipe looked simple; nevertheless, the final dish"}
-{"prompt": "Before digital maps became common, travellers usually"}
 {"prompt": "One question that historians still debate is whether"}
 {"prompt": "Not only did the storm damage several roads, it also"}
 {"prompt": "At first, the new neighbour seemed distant, but"}
@@ -48,31 +23,6 @@
 {"prompt": "After the lights went out, everyone in the room"}
 {"prompt": "Although the rule was introduced for safety, it"}
 {"prompt": "Looking back at the journey, I realise that"}
-{"prompt": "<|im_start|>user\nDescribe a city street just after a summer storm.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhy do people remember some dreams but forget others?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nExplain how a river can shape the land around it.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nCompare two ways museums can make art accessible.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWrite a brief scene set in a house beside a forest.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nGive three reasons public libraries remain useful.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nExplain why clear instructions can still be misunderstood.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nDescribe the first signs of spring in a place you know.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nHow does sleep affect learning and concentration?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWrite a short note about three letters found on a table.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nHow has technology changed the daily lives of young adults?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhat might happen if a town's local newspaper closed?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nSuggest a theme for an exhibition about food and culture.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nGive a cautious interpretation of an experiment with mixed results.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nHow do speakers express uncertainty in everyday conversation?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nDescribe a train journey as it arrives at the coast.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhat features make a public park welcoming?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nExplain how a small design change can improve a device.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhat makes a city a good place to live?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWrite a short dialogue between a manager and an employee.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nShould old bridges be repaired or replaced? Give your reasoning.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhat can people gain from working in a group?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nExplain why some birds migrate while others stay in one place.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nDescribe a meal that turned out differently than expected.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nHow did people find their way before digital maps?<|im_end|>\n<|im_start|>assistant\n<think>"}
 {"prompt": "<|im_start|>user\nName a historical question that remains difficult to answer.<|im_end|>\n<|im_start|>assistant\n<think>"}
 {"prompt": "<|im_start|>user\nDescribe the effects of a severe storm on a community.<|im_end|>\n<|im_start|>assistant\n<think>"}
 {"prompt": "<|im_start|>user\nWrite a friendly introduction for someone who has just moved in.<|im_end|>\n<|im_start|>assistant\n<think>"}

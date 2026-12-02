@@ -3,19 +3,24 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from ..io.jsonl import write_jsonl
+from ..io.jsonl import write_jsonl, read_jsonl
 from ..models.registry import build_generator
 
 
 def read_prompts(path: str | Path) -> list[str]:
     """One prompt per line. An empty line means unconditional generation."""
-    text = Path(path).read_text(encoding="utf-8")
-    return [line.rstrip("\r") for line in text.split("\n")[: -1 if text.endswith("\n") else None]]
+    path = Path(path)
+
+    paths = read_jsonl(path)  # check if it's a JSONL file
+    return [p["prompt"] for p in paths]
+
+
 
 
 def run_sampling(cfg) -> list[dict]:
     s = cfg.sampling
     prompts = read_prompts(s.prompt_file)
+    
     print(
         f"model={cfg.model.hf_id} revision={cfg.model.revision} "
         f"backend={cfg.backend} device={cfg.device} dtype={cfg.model.dtype}\n"

@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))  # works without `pip install -e .`
 
 from treesample.config import load_config, iter_configs  # noqa: E402
-from treesample.sampling.sampler import run_sampling  # noqa: E402
+from treesample.sampling.sampler import run_sampling # noqa: E402
 
 if __name__ == "__main__":
     cfg = load_config(ROOT, sys.argv[1:])
