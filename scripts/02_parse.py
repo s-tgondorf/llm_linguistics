@@ -18,7 +18,7 @@ if __name__ == "__main__":
     for rec in generated:
         #rec["text"] = "The quick brown foxes jump over the lazy dog."
         parsed_lines = []
-        text = " ".join(rec["full_text"].split()) # only parse the first line of the generated text
+        text = parser.clean_text(rec["full_text"])
         parsed = parser.parse(text)
         parsed_dict = parser.doc_to_dict(parsed)
         parsed_lines.append(parsed_dict)

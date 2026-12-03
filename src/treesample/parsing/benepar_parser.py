@@ -13,9 +13,37 @@ class BeneparParser:
 
         self.nlp.add_pipe("benepar", config={"model": model_name})
 
-    def parse(self, text: str) -> Doc:
+    def clean_text(self, text: str) -> str:
+        # Normalize line endings
+        text = text.replace("\r\n", "\n")
+
+        # Remove extra spaces/tabs inside lines
+        text = re.sub(r"[ \t]+", " ", text)
+
+        # Collapse many blank lines
+        text = re.sub(r"\n{3,}", "\n\n", text)
+
+        return text.strip()
+
+    def parse_only_sentences(self, text: str) -> Doc:
         doc = self.nlp(text)
-        return doc 
+
+
+        return [
+            sent.text.strip()
+            for sent in doc.sents
+            if self.is_complete_sentence(sent)
+        ]
+
+    def is_complete_sentence(self, sent):
+        tree = sent._.constituency
+
+        if tree.label() not in VALID_ROOTS:
+            return False
+
+        has_verb = any(tok.pos_ in {"VERB", "AUX"} for tok in sent)
+
+        return has_verb
 
     def span_to_dict(self, span):
         children = list(span._.children)
