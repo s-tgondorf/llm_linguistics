@@ -15,7 +15,7 @@ from treesample.config import load_config, iter_configs  # noqa: E402
 from treesample.sampling.sampler import run_sampling # noqa: E402
 
 if __name__ == "__main__":
-    cfg = load_config(ROOT, sys.argv[1:])
+    cfg = load_config(ROOT / "configs" / "cluster_config.yaml", sys.argv[1:])
 
     for run_cfg in iter_configs(cfg):
         run_sampling(run_cfg)

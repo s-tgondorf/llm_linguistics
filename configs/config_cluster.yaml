@@ -7,7 +7,7 @@ defaults:
 compute: euler
 
 backend: auto          # auto | hf | vllm   (auto = vllm if CUDA + vllm installed, else hf)
-device: cuda           # auto | cpu | cuda
+device:  auto           # auto | cpu | cuda
 seed: 0
 
 revisions:

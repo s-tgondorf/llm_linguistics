@@ -1,8 +1,12 @@
 """Wrap spaCy + benepar; return bracketed parse strings per sentence."""
 
+from pydoc import text
+
 from spacy.ml import Doc
 
 from .parse_tree import ParseTree
+import re
+
 
 class BeneparParser:
     def __init__(self, model_name: str = "benepar_en3"):
@@ -15,8 +19,16 @@ class BeneparParser:
 
     def clean_text(self, text: str) -> str:
         # Normalize line endings
-        text = text.replace("\r\n", "\n")
+        lines = []
 
+        for line in text.splitlines():
+            line = " ".join(line.split())  # normalize whitespace inside line
+            lines.append(line)
+
+        text = "\n".join(lines)
+
+        text = text.replace("\r\n", "\n")
+        text = re.sub(r'[\u200b\u200c\u200d\ufeff]', '', text)
         # Remove extra spaces/tabs inside lines
         text = re.sub(r"[ \t]+", " ", text)
 
@@ -26,19 +38,21 @@ class BeneparParser:
         return text.strip()
 
     def parse_only_sentences(self, text: str) -> Doc:
-        doc = self.nlp(text)
-
-
+        
+        doc = self.nlp(text, disable=["benepar"])
+        parsed_sents = []
+        for sent in doc.sents:
+            for splited in sent.text.split("\n"):
+                parsed = self.nlp(splited.strip())
+                parsed_sents += list(parsed.sents)
         return [
-            sent.text.strip()
-            for sent in doc.sents
+            sent
+            for sent in parsed_sents
             if self.is_complete_sentence(sent)
         ]
 
     def is_complete_sentence(self, sent):
-        tree = sent._.constituency
-
-        if tree.label() not in VALID_ROOTS:
+        if sent._.labels[0] not in {"S", "SBAR", "SQ", "SINV"}:
             return False
 
         has_verb = any(tok.pos_ in {"VERB", "AUX"} for tok in sent)
@@ -78,3 +92,5 @@ class BeneparParser:
 
     def doc_to_dict(self, doc):
         return [self.span_to_dict(sent) for sent in doc.sents]
+    def sent_list_to_dict(self, sent_list):
+        return [self.span_to_dict(sent) for sent in sent_list]

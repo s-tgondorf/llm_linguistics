@@ -35,10 +35,11 @@ def _load_group(conf_dir: Path, group: str, name: str) -> DictConfig:
     return sub if is_global else OmegaConf.create({group: sub})
 
 
-def load_config(root: str | Path, overrides: list[str] | None = None) -> DictConfig:
-    root = Path(root)
-    conf_dir = root / "configs"
-    base = OmegaConf.load(conf_dir / "config_cluster.yaml")
+def load_config(config: str | Path, overrides: list[str] | None = None) -> DictConfig:
+    config = Path(config)
+    conf_dir = config.parent
+    root = Path(conf_dir.parent)
+    base = OmegaConf.load(conf_dir / "config.yaml")
 
     defaults = OmegaConf.to_container(base.pop("defaults", []))
     groups: dict[str, str] = {}
