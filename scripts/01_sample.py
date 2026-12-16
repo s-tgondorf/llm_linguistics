@@ -1,21 +1,36 @@
-"""Entry point: sample strings from the model chosen in configs/ and save them as JSONL.
+"""Entry point: sample strings from the model chosen in configs/ and save them as JSONL."""
+from __future__ import annotations
 
-Examples:
-    python scripts/01_sample.py
-    python scripts/01_sample.py model=olmo2_7b model.revision=stage1-step100000-tokens420B
-    python scripts/01_sample.py backend=hf device=cpu sampling.max_new_tokens=20 sampling.num_samples=3
-"""
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))  # works without `pip install -e .`
+sys.path.insert(0, str(ROOT / "src"))
 
-from treesample.config import load_config, iter_configs  # noqa: E402
-from treesample.sampling.sampler import run_sampling # noqa: E402
+from treesample.config import iter_configs, load_config, parse_config_args
+
+
+def main(args: list[str] | None = None) -> None:
+    config_path, overrides, print_config = parse_config_args(
+        sys.argv[1:] if args is None else args,
+        ROOT / "configs" / "config.yaml",
+    )
+    cfg = load_config(config_path, overrides, resolve_runtime=not print_config)
+    run_configs = list(iter_configs(cfg))
+    if print_config:
+        print(
+            [
+                (run_cfg.run_name, run_cfg.paths.samples, run_cfg.paths.parses)
+                for run_cfg in run_configs
+            ]
+        )
+        return
+
+    from treesample.sampling.sampler import run_sampling
+
+    for run_cfg in run_configs:
+        run_sampling(run_cfg)
+
 
 if __name__ == "__main__":
-    cfg = load_config(ROOT / "configs" / "cluster_config.yaml", sys.argv[1:])
-
-    for run_cfg in iter_configs(cfg):
-        run_sampling(run_cfg)
+    main()

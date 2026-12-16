@@ -23,28 +23,28 @@
 {"prompt": "After the lights went out, everyone in the room"}
 {"prompt": "Although the rule was introduced for safety, it"}
 {"prompt": "Looking back at the journey, I realise that"}
-{"prompt": "<|im_start|>user\nName a historical question that remains difficult to answer.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nDescribe the effects of a severe storm on a community.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWrite a friendly introduction for someone who has just moved in.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhen can statistics make a public debate more useful?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nTell a brief story inspired by the sound of a bell.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nDiscuss one advantage and one drawback of flexible work schedules.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nImagine a warning that arrives too late. What happens next?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nHow do children learn unfamiliar words?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nDescribe an unusual object you might find at a market.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nShould software make decisions that affect people's lives?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWrite a short answer to the interview question: Why this job?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhich invention has changed everyday routines the most?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nHow might residents respond to a report that ignores their concerns?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhat can a photograph show, and what must it leave out?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nSuggest practical ways for a household to waste less food.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWrite a brief exchange between two people who disagree strongly.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nDescribe a discovery made at the bottom of a garden.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhat factors influence whether remote work is productive?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nExplain how changing narrators can affect a novel.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWhat challenges might a village face without clean water?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nHow can oral traditions preserve music across generations?<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nSummarise an unexpected finding from a fictional survey.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nWrite a tense scene during a sudden power cut.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nExplain how a safety rule might have unintended effects.<|im_end|>\n<|im_start|>assistant\n<think>"}
-{"prompt": "<|im_start|>user\nDescribe something you learned from an unfamiliar journey.<|im_end|>\n<|im_start|>assistant\n<think>"}
+{"prompt": "<|im_start|>user\nName a historical question that remains difficult to answer.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nDescribe the effects of a severe storm on a community.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWrite a friendly introduction for someone who has just moved in.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWhen can statistics make a public debate more useful?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nTell a brief story inspired by the sound of a bell.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nDiscuss one advantage and one drawback of flexible work schedules.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nImagine a warning that arrives too late. What happens next?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nHow do children learn unfamiliar words?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nDescribe an unusual object you might find at a market.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nShould software make decisions that affect people's lives?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWrite a short answer to the interview question: Why this job?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWhich invention has changed everyday routines the most?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nHow might residents respond to a report that ignores their concerns?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWhat can a photograph show, and what must it leave out?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nSuggest practical ways for a household to waste less food.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWrite a brief exchange between two people who disagree strongly.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nDescribe a discovery made at the bottom of a garden.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWhat factors influence whether remote work is productive?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nExplain how changing narrators can affect a novel.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWhat challenges might a village face without clean water?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nHow can oral traditions preserve music across generations?<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nSummarise an unexpected finding from a fictional survey.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nWrite a tense scene during a sudden power cut.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nExplain how a safety rule might have unintended effects.<|im_end|>\n<|im_start|>assistant\n"}
+{"prompt": "<|im_start|>user\nDescribe something you learned from an unfamiliar journey.<|im_end|>\n<|im_start|>assistant\n"}

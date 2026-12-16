@@ -1,11 +1,11 @@
+from pathlib import Path
+
 from treesample.io.jsonl import write_jsonl
 
 from transformers import AutoTokenizer
 
 
-
-if __name__ == "__main__":
-    from pathlib import Path
+def wrap_prompts():
 
     model_name = "allenai/OLMo-3-7B-Think-SFT"
 
@@ -31,3 +31,45 @@ if __name__ == "__main__":
     
     write_jsonl(Path(__file__).parent.parent.parent / "data" / "prompts" / "formatted_prompts.jsonl", [{"prompt": p} for p in clean_prompts])
 
+def get_prompts(dataset_name: str = "allenai/Dolci-Think-SFT-7B") -> list[dict]:
+    from datasets import load_dataset
+    ds = load_dataset(
+        dataset_name,
+        split="train",
+        streaming=True,
+    )
+
+    # Shuffle using a bounded buffer
+    ds = ds.shuffle(
+        seed=42,
+        buffer_size=10_000,
+    )
+
+    # Extract 100 examples
+    subset = list(ds.take(100))
+    prompts = []
+
+    for example in subset:
+        messages = example["messages"]
+
+        user_messages = [
+            m["content"]
+            for m in messages
+            if m["role"] == "user"
+        ]
+
+        prompts.append({
+            "id": example["id"],
+            "prompt": user_messages,
+            "source": example["dataset_source"],
+        })
+
+    #save prompts to jsonl
+    write_jsonl(Path(__file__).parent.parent.parent / "data" / "prompts" / (dataset_name.replace("/", "_") + "_prompts.jsonl"), prompts)
+
+
+if __name__ == "__main__":
+    get_prompts()
+    get_prompts("allenai/Dolci-Instruct-SFT")
+    get_prompts("allenai/Dolci-Instruct-RL")
+    get_prompts("allenai/Dolci-Instruct-DPO")

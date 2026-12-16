@@ -25,6 +25,7 @@ revisions:
 
 run_name: ${model.name}__${model.revision}
 paths:
+  scratch_root: ${oc.env:SCRATCH,""}
   samples: data/samples/${run_name}.jsonl
   parses: data/parses/${run_name}.jsonl
   results: results/${run_name}

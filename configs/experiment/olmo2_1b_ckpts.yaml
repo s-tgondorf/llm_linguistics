@@ -1,5 +1,5 @@
 # @package _global_
-# Sweep over checkpoints of one model; scripts/run_sweep.py iterates over `sweep.revisions`.
+# `revisions` is canonical; `iter_configs` also accepts `sweep.revisions` for compatibility.
 sweep:
   revisions:
     - stage1-step10000-tokens42B
